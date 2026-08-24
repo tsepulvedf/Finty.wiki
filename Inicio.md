@@ -1,23 +1,4 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>Finty — Documentación técnica</h1>
-<p><strong>Finty</strong> es una plataforma web B2C de gestión de finanzas personales: permite registrar cuentas y movimientos, clasificarlos automáticamente y consultar el estado financiero consolidado. Está construida como un <strong>monolito Django de grado empresarial</strong> sobre una arquitectura por capas, con la lógica de negocio completamente desacoplada del framework.</p>
-<p>Esta Wiki documenta la <strong>Entrega 1</strong>: el diseño arquitectónico, el modelo de dominio, los patrones aplicados y la evidencia de que todo lo afirmado aquí es verificable ejecutando código.</p>
-<hr>
-<h2>Índice</h2>
-
-Página | Contenido
--- | --
-Arquitectura y estructura del proyecto | Los tres anillos, la regla de dependencia y la justificación de cada carpeta
-Modelo de dominio | Diagrama de clases, agregado y catálogo de invariantes
-Patrones de diseño | Service Layer, Factory Method y Builder, con su evidencia
-Principios SOLID | Los cinco principios y cómo se verifica cada uno
-Flujo más complejo | Diagrama de secuencia del registro de una transacción
-Estrategia de API Gateway | Contrato de rutas, funciones críticas y evolución por etapas
-
-</body></html><!--EndFragment-->
-</body>
-</html># Finty — Documentación técnica
+# Finty — Documentación técnica
 
 **Finty** es una plataforma web B2C de gestión de finanzas personales: permite registrar cuentas y movimientos, clasificarlos automáticamente y consultar el estado financiero consolidado. Está construida como un **monolito Django de grado empresarial** sobre una arquitectura por capas, con la lógica de negocio completamente desacoplada del framework.
 
@@ -29,12 +10,12 @@ Esta Wiki documenta la **Entrega 1**: el diseño arquitectónico, el modelo de d
 
 | Página | Contenido |
 |--------|-----------|
-| **[[Arquitectura y estructura del proyecto](https://claude.ai/chat/01-Arquitectura-y-estructura)](01-Arquitectura-y-estructura)** | Los tres anillos, la regla de dependencia y la justificación de cada carpeta |
-| **[[Modelo de dominio](https://claude.ai/chat/02-Modelo-de-dominio)](02-Modelo-de-dominio)** | Diagrama de clases, agregado y catálogo de invariantes |
-| **[[Patrones de diseño](https://claude.ai/chat/03-Patrones-de-diseno)](03-Patrones-de-diseno)** | Service Layer, Factory Method y Builder, con su evidencia |
-| **[[Principios SOLID](https://claude.ai/chat/04-Principios-SOLID)](04-Principios-SOLID)** | Los cinco principios y cómo se verifica cada uno |
-| **[[Flujo más complejo](https://claude.ai/chat/05-Flujo-mas-complejo)](05-Flujo-mas-complejo)** | Diagrama de secuencia del registro de una transacción |
-| **[[Estrategia de API Gateway](https://claude.ai/chat/06-API-Gateway)](06-API-Gateway)** | Contrato de rutas, funciones críticas y evolución por etapas |
+| **[Arquitectura y estructura del proyecto](01-Arquitectura-y-estructura)** | Los tres anillos, la regla de dependencia y la justificación de cada carpeta |
+| **[Modelo de dominio](02-Modelo-de-dominio)** | Diagrama de clases, agregado y catálogo de invariantes |
+| **[Patrones de diseño](03-Patrones-de-diseno)** | Service Layer, Factory Method y Builder, con su evidencia |
+| **[Principios SOLID](04-Principios-SOLID)** | Los cinco principios y cómo se verifica cada uno |
+| **[Flujo más complejo](05-Flujo-mas-complejo)** | Diagrama de secuencia del registro de una transacción |
+| **[Estrategia de API Gateway](06-API-Gateway)** | Contrato de rutas, funciones críticas y evolución por etapas |
 
 ---
 
@@ -80,7 +61,7 @@ Se implementaron **dos bounded contexts completos** en lugar de fragmentos de lo
 
 El criterio fue implementar el **camino crítico de extremo a extremo** y no piezas sueltas de muchos contextos. Eso permite que los tres patrones creacionales se demuestren sobre un mismo recorrido real, que las invariantes se ejerciten en las cuatro capas donde viven, y que el flujo completo se pueda ejecutar con `curl` contra un servidor real.
 
-El detalle del corte, con el inventario clase por clase, está en [[Modelo de dominio](https://claude.ai/chat/02-Modelo-de-dominio)](02-Modelo-de-dominio).
+El detalle del corte, con el inventario clase por clase, está en [Modelo de dominio](02-Modelo-de-dominio).
 
 ---
 
@@ -90,7 +71,7 @@ El detalle del corte, con el inventario clase por clase, está en [[Modelo de do
 
 Cada regla arquitectónica declarada aquí tiene un test que la verifica recorriendo el **árbol de sintaxis abstracta** del código fuente. Si alguien importa Django dentro del dominio, escribe un método de negocio en un modelo o captura una excepción en una vista, la suite falla y nombra el archivo, la clase y la línea.
 
-Esas pruebas están en `core/tests/test_architecture.py` y se documentan en [[Principios SOLID](https://claude.ai/chat/04-Principios-SOLID)](04-Principios-SOLID).
+Esas pruebas están en `core/tests/test_architecture.py` y se documentan en [Principios SOLID](04-Principios-SOLID).
 
 ---
 
