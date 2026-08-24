@@ -82,4 +82,4 @@ Esas pruebas están en `core/tests/test_architecture.py` y se documentan en [Pri
 | `README.md` | Puesta en marcha, variables de entorno y ejecución de tests |
 | `docs/ARCHITECTURE.md` | Documento de arquitectura completo, con registro de cambios y decisiones |
 | `docs/VERIFICATION.md` | Registro de evidencia: criterios, tests que los demuestran y salidas reales |
-| `CLAUDE.md` | Reglas de trabajo que rigen cualquier contribución al repositorio |
+| `RULES.md` | Reglas de trabajo que rigen cualquier contribución al repositorio |
