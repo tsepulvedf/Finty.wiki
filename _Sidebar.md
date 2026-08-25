@@ -15,6 +15,7 @@
 
 5. [Flujo más complejo](05-Flujo-mas-complejo)
 6. [Estrategia de API Gateway](06-API-Gateway)
+7. [Capa de presentación](07-Capa-de-presentacion)
 
 ---
 
