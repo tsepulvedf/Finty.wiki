@@ -175,7 +175,7 @@ Los cuatro fallaron como se esperaba.
 
 | Indicador | Valor |
 |-----------|-------|
-| Tests totales | 1507 |
+| Tests totales | 1538 |
 | Pruebas de arquitectura | 55 |
 | Suite de sustituibilidad | 648 |
 | Cobertura total | 98 % |
