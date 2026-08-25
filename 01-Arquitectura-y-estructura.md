@@ -78,6 +78,9 @@ finty/
 │   ├── ARCHITECTURE.md              Documento de arquitectura y decisiones
 │   └── VERIFICATION.md              Registro de evidencia
 │
+├── frontend/
+│   └── app.html                     Cliente de demostración · consume JSON
+│
 ├── config/                          Proyecto Django
 │   ├── settings.py
 │   ├── urls.py                      ← API Gateway (Etapa 1)
@@ -107,7 +110,7 @@ finty/
 └── finance/                         FinancialDataContext · Core
     ├── domain/                      Python puro, sin framework
     │   ├── value_objects.py         Money-adyacentes, enums, drafts, snapshot
-    │   ├── exceptions.py            13 excepciones del contexto
+    │   ├── exceptions.py            Excepciones del contexto financiero
     │   ├── interfaces.py            Categorizer (ABC)
     │   ├── logic.py                 BalanceCalculator · TransactionRules
     │   └── builders.py              TransactionBuilder · AccountBuilder
@@ -137,6 +140,7 @@ finty/
 | `*/api/` | Presentación | Traducción HTTP ↔ servicio | Servicios, serializers, factories. **No el dominio directamente** |
 | `*/management/commands/` | Presentación | Mecanismos de entrega por línea de comandos | Lo mismo que `api/` |
 | `config/` | Presentación | Configuración y enrutamiento | Todo |
+| `frontend/` | Cliente | Página estática que consume la API por JSON | **Nada del backend**: se sirve como archivo, sin contexto |
 | `core/` | Transversal | Lo compartido entre contextos | Según el subdirectorio |
 
 Que `management/commands/` esté en la misma fila que `api/` no es un detalle menor: **un comando es un mecanismo de entrega igual que una vista**, y por lo tanto no calcula ni decide nada. `verify_invariants` importa exactamente un símbolo del sistema —`AccountService`— y todo lo demás es formateo de salida.
@@ -173,6 +177,16 @@ El nombre `AccountSnapshot` lleva la advertencia incorporada: es una foto y pued
 ### `api/` es un subpaquete y no un archivo suelto
 
 Separar el contrato REST del resto de la app permite añadir un segundo contrato —GraphQL, gRPC, un consumidor de eventos— sin reorganizar nada. Es la misma razón por la que las rutas están versionadas desde el primer día: cuando `/api/v2/` deba apuntar a un servicio extraído mientras `/api/v1/` sigue en el monolito, el cambio no rompe clientes.
+
+### El admin no puede escribir movimientos
+
+`Account` y `Transaction` están en **solo lectura** en el panel de administración: los tres métodos de permiso de escritura devuelven `False` y todos los campos son de solo lectura.
+
+No es una restricción de permisos de usuario, es una decisión arquitectónica. El admin escribe filas directamente por el ORM, **saltándose la capa de servicios**. Crear una transacción desde ahí no actualizaría el balance de la cuenta: INV-07 quedaría violada desde dentro del propio sistema, sin que ninguna capa se enterara.
+
+Las escrituras pasan por los servicios porque es ahí donde viven las invariantes. Permitirlas desde el admin abriría un camino que las evade.
+
+El admin sigue siendo plenamente útil para **inspeccionar** datos, que es para lo que se usa.
 
 ### Las migraciones no importan código vivo
 
