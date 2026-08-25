@@ -73,6 +73,22 @@ Las rutas de transacciones usan el convertidor `<uuid:pk>`: un identificador con
 
 ---
 
+## El cliente se sirve desde el mismo origen
+
+La ruta raíz `/` entrega una página estática que consume `/api/v1/` por JSON. Se registra en `config/urls.py`, **no** en el contrato REST de ningún contexto de negocio: servir un cliente es configuración del proyecto, no una operación de dominio.
+
+Dos consecuencias, ambas buscadas:
+
+**No hace falta CORS.** Al compartir origen con la API, no se necesita `django-cors-headers` ni cabeceras de origen cruzado. Una dependencia menos y una superficie de configuración menos.
+
+**Django no renderiza datos.** La plantilla no recibe contexto: el HTML llega vacío y se llena con las respuestas de la API. Hay un test que falla si aparece una interpolación de plantilla en el archivo, y otro que verifica que la vista no sobreescribe `get_context_data`.
+
+Esa segunda parte es la que importa. Si la página se renderizara con datos del servidor, el proyecto estaría demostrando exactamente lo contrario de lo que defiende: volveríamos al monolito acoplado donde los datos y la presentación viajan juntos, y un cliente distinto —una aplicación móvil, una integración— recibiría HTML que no sabe interpretar.
+
+El detalle se documenta en [Capa de presentación](07-Capa-de-presentacion).
+
+---
+
 ## Velocidad o control: cómo se eligió cada vista
 
 DRF ofrece dos niveles de abstracción, y usar uno solo para todo sería dogma, no criterio. La pregunta es una: **¿esta operación solo lee y escribe filas, o aplica reglas de negocio?**
