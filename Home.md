@@ -16,6 +16,7 @@ Esta Wiki documenta la **Entrega 1**: el diseño arquitectónico, el modelo de d
 | **[Principios SOLID](04-Principios-SOLID)** | Los cinco principios y cómo se verifica cada uno |
 | **[Flujo más complejo](05-Flujo-mas-complejo)** | Diagrama de secuencia del registro de una transacción |
 | **[Estrategia de API Gateway](06-API-Gateway)** | Contrato de rutas, funciones críticas y evolución por etapas |
+| **[Capa de presentación](07-Capa-de-presentacion)** | El cliente de demostración y qué evidencia sobre el backend |
 
 ---
 
@@ -23,7 +24,7 @@ Esta Wiki documenta la **Entrega 1**: el diseño arquitectónico, el modelo de d
 
 | Indicador | Valor |
 |-----------|-------|
-| Tests | 1507, todos en verde |
+| Tests | 1538, todos en verde |
 | Cobertura total | 98 % |
 | Cobertura de las capas con lógica | 96 % – 99 % |
 | Cobertura del dominio | 99 % |
