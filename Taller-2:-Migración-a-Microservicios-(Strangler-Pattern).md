@@ -13,6 +13,8 @@ El código, la configuración de infraestructura, las pruebas y las evidencias d
 **Enlace para consultar y evaluar esta entrega:**  
 [Ver la implementación del Taller 02](https://github.com/tsepulvedf/Finty/tree/feat/taller02-strangler)
 
+La revisión de los cambios de esta entrega se gestiona mediante el [Pull Request #1 del Taller 02](https://github.com/tsepulvedf/Finty/pull/1). Este PR permite consultar los cambios y registrar los comentarios y revisiones del equipo. Se mantendrá abierto, sin fusionarse en `main`, porque el taller constituye una entrega independiente. Para consultar y evaluar la implementación, debe utilizarse la rama **`feat/taller02-strangler`**, junto con las pruebas y evidencias documentadas en esta wiki.
+
 ## 1. Diagnóstico del monolito
 
 Finty implementa tres apps: `core`, `identity` y `finance`. Django autentica al
