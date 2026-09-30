@@ -259,7 +259,7 @@ concurrencia, incluyendo caída de Flask y contención de una misma cuenta.
 | Flask aislado + JSON | 1.5 | `services/categorization/`, Dockerfile sin Django, pruebas HTTP |
 | Infraestructura y ruteo | 1.0 | Compose con cuatro servicios, `nginx -t` y smoke normal/de caída aprobados |
 | Wiki y diagrama | 1.0 | Esta página, Mermaid, contrato, impacto y rollback |
-| Git Flow | 0.5 | Cinco commits semánticos publicados y PR #1 abierto; completar evidencia de revisión o aporte real del equipo |
+| Git Flow | 0.5 | Cinco commits semánticos publicados y PR #1 abierto; comentario técnico de RestrepoJuanP registrado en el PR |
 
 Los comandos y resultados esperados no sustituyen resultados ejecutados.
 Publicar esta página en GitHub Wiki con el título exacto del taller. Entregar
