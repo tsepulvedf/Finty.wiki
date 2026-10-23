@@ -1,26 +1,15 @@
-### Finty
+**Finty**
 
-**[Inicio](Home)**
+- [Inicio](Home)
+- [Arquitectura](Arquitectura)
+- [Migración Strangler y bono del 70%](Migracion-Strangler-y-bono)
+- [API Gateway con Nginx](API-Gateway)
+- [Microservicios](Microservicios)
+- [Integraciones](Integraciones)
+- [Eventos y tareas asíncronas](Eventos-y-tareas-asincronas)
+- [Frontend, UX e i18n](Frontend-UX-e-i18n)
+- [Despliegue en EC2](Despliegue-en-EC2)
+- [Verificación y evidencia](Verificacion-y-evidencia)
+- [Patrones de diseño](Patrones-de-diseno)
 
----
-
-**Diseño**
-
-1. [Arquitectura y estructura](01-Arquitectura-y-estructura)
-2. [Modelo de dominio](02-Modelo-de-dominio)
-3. [Patrones de diseño](03-Patrones-de-diseno)
-4. [Principios SOLID](04-Principios-SOLID)
-
-**Ejecución**
-
-5. [Flujo más complejo](05-Flujo-mas-complejo)
-6. [Estrategia de API Gateway](06-API-Gateway)
-7. [Capa de presentación](07-Capa-de-presentacion)
-
----
-
-**En el repositorio**
-
-- `README.md`
-- `docs/ARCHITECTURE.md`
-- `docs/VERIFICATION.md`
+Producción: http://3.95.100.48
